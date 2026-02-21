@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank SME Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 80px;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        select, input {
+            padding: 8px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        hr {
+            margin: 20px 0;
+        }
+        .reason-list {
+            list-style-type: none;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🏦 SME Bank Login</h2>
+
+<form method="post" action="/login">
+
+    <input name="username" placeholder="Username" required><br><br>
+
+    <input name="password" type="password" placeholder="Password" required><br><br>
+
+    <!-- Device -->
+    <select name="device">
+        <option value="Office PC">Office PC</option>
+        <option value="Personal Laptop">Personal Laptop</option>
+        <option value="Unknown Device">Unknown Device</option>
+    </select><br><br>
+
+    <button type="submit">Login</button>
+
+</form>
+
+{% if message %}
+<hr>
+<h3 class="{{ 'success' if 'success' in message|lower else 'alert' }}">{{ message }}</h3>
+
+<p><strong>Risk:</strong> {{ risk }}%</p>
+
+{% if reasons %}
+<p><strong>Reasons:</strong></p>
+<ul class="reason-list">
+    {% for reason in reasons %}
+        <li>{{ reason }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% if risk and risk|int >= 70 %}
+<h2 class="alert">🚨 SECURITY ALERT: Suspicious Login Detected!</h2>
+{% endif %}
+
+{% endif %}
+
+</body>
+</html>
